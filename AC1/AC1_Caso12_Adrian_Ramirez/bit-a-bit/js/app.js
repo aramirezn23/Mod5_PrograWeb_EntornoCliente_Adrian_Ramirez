@@ -30,11 +30,20 @@ const colones = (n) => `₡${n.toLocaleString("es-CR")}`;
 function nombreCategoria(categoria) {
   // Pista: switch (categoria) {
   //   case "laptop": return "Laptops"; … default: … }
+    switch (categoria) {
+    case "laptop":
+      return "Laptops";
+    case "periferico":
+      return "Periféricos";
+    case "almacenamiento":
+      return "Almacenamiento";
+    default:
+      return categoria;
+  }
 }
 
 // ---------- 1. Catálogo
-function mostrarCatalogo() {
-  // a) elegidos = catalogo.filter(…) según filtro.value ("todos" o categoría)
+ // a) elegidos = catalogo.filter(…) según filtro.value ("todos" o categoría)
   // b) destacado = catalogo.find(…) con x.destacado
   // c) vaciar la lista (innerHTML = "") y recorrer elegidos con for…of:
   //    crear un <li> con: nombre · categoría · precio
@@ -43,6 +52,53 @@ function mostrarCatalogo() {
 //    si no, append
   // d) disponibles = elegidos.filter(…); suma con reduce; promedio redondeado
   // e) resumen: "N disponibles · promedio ₡X"
+function mostrarCatalogo() {
+  const elegidos =
+    filtro.value === "todos"
+      ? catalogo
+      : catalogo.filter((x) => x.categoria === filtro.value);
+
+  const destacado = catalogo.find((x) => x.destacado);
+
+  listaCatalogo.innerHTML = "";
+
+  for (const prod of elegidos) {
+    const li = document.createElement("li");
+    let texto = `${prod.nombre} · ${nombreCategoria(prod.categoria)} · ${colones(prod.precio)}`;
+
+    if (!prod.disponible) {
+      li.classList.add("agotado");
+      texto += " (agotado)";
+    }
+
+    li.textContent = texto;
+
+    if (destacado && prod.codigo === destacado.codigo) {
+      li.classList.add("destacado");
+      listaCatalogo.prepend(li);
+    } else {
+      listaCatalogo.append(li);
+    }
+  }
+
+  const disponibles = elegidos.filter((x) => x.disponible);
+  const suma = disponibles.reduce((acc, prod) => acc + prod.precio, 0);
+  const promedio =
+    disponibles.length > 0 ? Math.round(suma / disponibles.length) : 0;
+
+  resumenCatalogo.textContent = `${disponibles.length} disponibles · promedio ${colones(promedio)}`;
+}
+
+function llenarSelect() {
+  selItem.innerHTML = "";
+  const disponibles = catalogo.filter((x) => x.disponible);
+
+  for (const prod of disponibles) {
+    const option = document.createElement("option");
+    option.value = prod.codigo;
+    option.textContent = `${prod.nombre} (${colones(prod.precio)})`;
+    selItem.append(option);
+  }
 }
 
 function llenarSelect() {
