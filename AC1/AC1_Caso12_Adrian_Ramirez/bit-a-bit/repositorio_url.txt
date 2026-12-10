@@ -1,2 +1,1 @@
-https://github.com/aramirezn23/Mod5_PrograWeb_EntornoCliente_Adrian_Ramirez.git
 https://github.com/aramirezn23/Mod5_PrograWeb_EntornoCliente_Adrian_Ramirez/tree/main/AC1/AC1_Caso12_Adrian_Ramirez
