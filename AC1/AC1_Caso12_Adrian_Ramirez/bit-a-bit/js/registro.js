@@ -7,13 +7,15 @@ const PORCENTAJE_DESCUENTO = 7;   // % de descuento
 
 class Registro {
   constructor(cliente, item, cantidad, extra, fecha) {
-    // Guarde los cinco datos en this. Pistas:
-    // cantidad llega como texto → Number(cantidad)
-    // fecha: si no viene, new Date().toISOString()
+    this.cliente = cliente;
+    this.item = item;
+    this.cantidad = Number(cantidad);
+    this.extra = Boolean(extra);
+    this.fecha = fecha || new Date().toISOString();
   }
 
   subtotal() {
-    // precio del item × cantidad
+    // precio del item × cantidad 
   }
 
   descuento() {
