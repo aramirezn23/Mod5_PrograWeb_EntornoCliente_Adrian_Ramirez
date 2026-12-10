@@ -15,7 +15,9 @@ class Registro {
   }
 
   subtotal() {
-    // precio del item × cantidad 
+    // precio del item × cantidad
+    if (!this.item) return 0;
+    return this.item.precio * this.cantidad; 
   }
 
   descuento() {
