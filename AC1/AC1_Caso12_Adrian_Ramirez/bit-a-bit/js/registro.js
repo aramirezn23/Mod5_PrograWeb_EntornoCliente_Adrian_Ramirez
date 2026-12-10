@@ -24,14 +24,23 @@ class Registro {
     // if: cantidad >= CANTIDAD_DESCUENTO →
     //     subtotal × PORCENTAJE / 100 (redondeado)
     // si no, 0
+    if (this.cantidad >= CANTIDAD_DESCUENTO) {
+      return Math.round((this.subtotal() * PORCENTAJE_DESCUENTO) / 100);
+    }
+    return 0;
   }
 
   total() {
     // subtotal - descuento + (PRECIO_EXTRA si extra es true; si no, 0)
+    const costoExtra = this.extra ? PRECIO_EXTRA : 0;
+    return this.subtotal() - this.descuento() + costoExtra;
   }
 
   resumen() {
     // "cliente · cantidad × nombre · ₡total · fecha"
     // Fecha: new Date(this.fecha).toLocaleDateString("es-CR")
+    const fechaFormateada = new Date(this.fecha).toLocaleDateString("es-CR");
+    const totalFormateado = `₡${this.total().toLocaleString("es-CR")}`;
+    return `${this.cliente} · ${this.cantidad} × ${this.item.nombre} · ${totalFormateado} · ${fechaFormateada}`;
   }
 }
