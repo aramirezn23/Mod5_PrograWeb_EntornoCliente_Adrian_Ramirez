@@ -1,0 +1,21 @@
+{
+  "negocio": "Bit a Bit",
+  "productos": [
+    { "codigo": "BB-01", "nombre": "Laptop de estudio", "categoria": "laptop",
+      "precio": 299000, "disponible": true, "destacado": false },
+    { "codigo": "BB-02", "nombre": "Laptop de diseño", "categoria": "laptop",
+      "precio": 649000, "disponible": false, "destacado": false },
+    { "codigo": "BB-03", "nombre": "Teclado mecánico", "categoria": "periferico",
+      "precio": 32000, "disponible": true, "destacado": false },
+    { "codigo": "BB-04", "nombre": "Mouse inalámbrico", "categoria": "periferico",
+      "precio": 9500, "disponible": true, "destacado": true },
+    { "codigo": "BB-05", "nombre": "Monitor de 24 pulgadas", "categoria": "periferico",
+      "precio": 98000, "disponible": true, "destacado": false },
+    { "codigo": "BB-06", "nombre": "Memoria USB 64 GB", "categoria": "almacenamiento",
+      "precio": 7500, "disponible": true, "destacado": false },
+    { "codigo": "BB-07", "nombre": "Disco SSD 1 TB", "categoria": "almacenamiento",
+      "precio": 52000, "disponible": true, "destacado": false },
+    { "codigo": "BB-08", "nombre": "Disco externo 2 TB", "categoria": "almacenamiento",
+      "precio": 61000, "disponible": false, "destacado": false }
+  ]
+}
